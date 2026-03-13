@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vayuvya Defence</title>
+
+<style>
+  *{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,body{
+  margin:0;
+  padding:0;
+  background:var(--dark-bg);
+}
+
+/* ===== RESET ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI", Arial, sans-serif;
+}
+
+/* ===== BODY ===== */
+body{
+    background:#0a0f18;
+    color:white;
+    height:2000px; /* demo scroll */
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:1000;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:16px 50px;
+
+    background:rgba(10,15,24,0.95);
+    backdrop-filter:blur(8px);
+
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+/* ===== LOGO ===== */
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:20px;
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+.logo-icon{
+    font-size:24px;
+}
+
+/* ===== NAV LINKS ===== */
+.nav-links{
+    list-style:none;
+    display:flex;
+    gap:32px;
+}
+
+.nav-links li{
+    position:relative;
+}
+
+/* MAIN LINKS */
+.nav-links a{
+    text-decoration:none;
+    color:#cfd8e3;
+    font-size:15px;
+    font-weight:500;
+    transition:color 0.25s ease;
+}
+
+.nav-links a:hover{
+    color:#5fa8ff;
+}
+
+/* ===== DROPDOWN (SMOOTH + SLOW) ===== */
+.dropdown{
+    position:absolute;
+    top:50px;
+    left:0;
+
+    background:#111a27;
+    border:1px solid rgba(0, 0, 0, 0.06);
+    border-radius:6px;
+    min-width:200px;
+
+    display:flex;
+    flex-direction:column;
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.4);
+
+    /* animation state */
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(12px);
+
+    transition:
+        opacity 0.45s ease,
+        transform 0.45s ease,
+        visibility 0.45s;
+}
+
+/* DROPDOWN LINKS */
+.dropdown a{
+    padding:12px 16px;
+    font-size:14px;
+    color:#cfd8e3;
+    transition:all 0.25s ease;
+}
+
+/* Hover effect inside dropdown */
+.dropdown a:hover{
+    background:#162436;
+    color:#7ab8ff;
+}
+
+/* SHOW DROPDOWN */
+.nav-links li:hover .dropdown{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+}
+
+
+
+
+/* ===================================
+   HERO SECTION
+=================================== */
+
+#hero{
+    position:relative;
+    height:100vh;
+    overflow:hidden;
+}
+
+/* SLIDES */
+.hero-slide{
+    position:absolute;
+    inset:0;
+    background-size:cover;
+    background-position:center;
+    opacity:0;
+    transform:scale(1.05);
+    transition:opacity 1.5s ease, transform 6s ease;
+}
+
+/* ACTIVE BACKGROUND */
+.hero-slide.active{
+    opacity:1;
+    transform:scale(1);
+}
+
+/* OVERLAY */
+.hero-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        90deg,
+        rgba(8,12,20,0.95),
+        rgba(8,12,20,0.75)
+    );
+    display:flex;
+    align-items:center;
+    padding:0 80px;
+}
+
+/* TEXT AREA */
+.hero-text{
+    max-width:700px;
+    color:white;
+}
+
+/* TYPOGRAPHY */
+.hero-text h1{
+    font-size:52px;
+    font-weight:800;
+    margin-bottom:10px;
+}
+
+.hero-text h2{
+    font-size:44px;
+    color:#5fa8ff;
+    margin-bottom:18px;
+}
+
+.hero-text p{
+    font-size:20px;
+    color:#cfd8e3;
+    margin-bottom:30px;
+}
+
+/* BUTTONS */
+.hero-buttons{
+    display:flex;
+    gap:18px;
+}
+
+.btn{
+    padding:14px 28px;
+    text-decoration:none;
+    border-radius:4px;
+    font-weight:600;
+    transition:0.3s ease;
+}
+
+.btn-primary{
+    background:#2f6fed;
+    color:white;
+}
+
+.btn-primary:hover{
+    background:#4f8fff;
+}
+
+.btn-secondary{
+    border:1px solid rgba(255,255,255,0.35);
+    color:#e1e7f0;
+}
+
+.btn-secondary:hover{
+    border-color:#5fa8ff;
+    color:#5fa8ff;
+}
+
+/* ===================================
+   REVEAL ANIMATION (BOTTOM → UP)
+=================================== */
+
+.reveal{
+    opacity:0;
+    transform:translateY(60px);
+}
+
+/* animation when page loads */
+.loaded .reveal{
+    animation:fadeUp 1s ease forwards;
+}
+
+/* delays for sequence */
+.delay-1{ animation-delay:0.4s; }
+.delay-2{ animation-delay:0.8s; }
+.delay-3{ animation-delay:1.2s; }
+.delay-4{ animation-delay:1.6s; }
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(60px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+
+/* =====================================
+   MARQUEE SECTION (DEFENCE DARK THEME)
+===================================== */
+
+.marquee-section{
+    padding:100px 0;
+    background:#070c14;
+    border-top:1px solid rgba(255,255,255,0.05);
+    overflow:hidden;
+}
+
+/* ===== HEADER ===== */
+.marquee-header{
+    text-align:center;
+    max-width:900px;
+    margin:0 auto 50px;
+    padding:0 20px;
+}
+
+.marquee-header h2{
+    font-size:38px;
+    font-weight:700;
+    color:#ffffff;
+    margin-bottom:14px;
+}
+
+.marquee-subtitle{
+    color:#a9b4c4;
+    font-size:17px;
+    line-height:1.6;
+}
+
+/* ===== HIGHLIGHT BOX ===== */
+.achievement-highlight{
+    max-width:900px;
+    margin:0 auto 60px;
+    padding:28px 32px;
+    background:#0e1623;
+    border:1px solid rgba(95,168,255,0.25);
+    border-radius:8px;
+    text-align:center;
+}
+
+.achievement-highlight h3{
+    color:#5fa8ff;
+    font-size:22px;
+    margin-bottom:10px;
+}
+
+.achievement-highlight p{
+    color:#cfd8e3;
+    line-height:1.6;
+}
+
+/* ===== MARQUEE CONTAINER ===== */
+.marquee{
+    display:flex;
+    width:max-content;
+    animation:scrollMarquee 15s linear infinite;
+}
+
+/* smooth infinite animation */
+@keyframes scrollMarquee{
+    from{
+        transform:translateX(0);
+    }
+    to{
+        transform:translateX(-50%);
+    }
+}
+
+/* ===== GROUP ===== */
+.marquee-group{
+    display:flex;
+    gap:28px;
+    padding:0 20px;
+}
+
+/* ===== CARD ===== */
+.grid-card{
+    width:360px;
+    background:#0d1522;
+    border:1px solid rgba(255,255,255,0.06);
+    border-radius:10px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+
+    transition:0.35s ease;
+}
+
+/* hover lift (professional effect) */
+.grid-card:hover{
+    transform:translateY(-6px);
+    border-color:rgba(95,168,255,0.4);
+}
+
+/* IMAGE */
+.grid-card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+/* CONTENT */
+.grid-card div{
+    padding:20px;
+}
+
+.grid-card h3{
+    font-size:17px;
+    color:#ffffff;
+    margin-bottom:10px;
+    line-height:1.4;
+}
+
+.grid-card p{
+    font-size:14px;
+    color:#aeb9c9;
+    line-height:1.6;
+}
+
+/* ===== PAUSE ON HOVER (PREMIUM UX) ===== */
+.marquee:hover{
+    animation-play-state:paused;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+
+    .marquee-header h2{
+        font-size:28px;
+    }
+
+    .grid-card{
+        width:280px;
+    }
+}
+
+
+
+/* =====================================
+   GLOBAL SECTION SPACING
+===================================== */
+section{
+    padding:100px 80px;
+}
+
+section h2{
+    font-size:38px;
+    font-weight:700;
+    margin-bottom:25px;
+    text-align:center;
+    color:#ffffff;
+}
+
+/* =====================================
+   MISSION SECTION
+===================================== */
+.mission-section{
+    background:#0b121c;
+    text-align:center;
+    max-width:1100px;
+    margin:auto;
+}
+
+.mission-section p{
+    font-size:18px;
+    line-height:1.8;
+    color:#b8c4d6;
+    max-width:850px;
+    margin:0 auto;
+}
+
+.mission-section strong{
+    color:#5fa8ff;
+    font-weight:600;
+}
+
+/* =====================================
+   CAPABILITIES SECTION
+===================================== */
+.capabilities-section{
+    background:#070d16;
+}
+
+.capabilities-header{
+    margin-bottom:60px;
+}
+
+.capabilities-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+    gap:30px;
+    max-width:1200px;
+    margin:auto;
+}
+
+/* Capability Card */
+.capability-card{
+    background:#0f1724;
+    padding:40px 30px;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,0.05);
+    transition:0.35s ease;
+}
+
+.capability-card:hover{
+    transform:translateY(-8px);
+    border-color:rgba(95,168,255,0.4);
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+.capability-card h3{
+    font-size:20px;
+    margin-bottom:15px;
+    color:#ffffff;
+}
+
+.capability-card p{
+    font-size:15px;
+    line-height:1.7;
+    color:#a9b4c4;
+}
+
+/* =====================================
+   WHY CHOOSE SECTION
+===================================== */
+#why{
+    background:#0b121c;
+}
+
+.why-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr); /* 3 per row */
+    gap:25px;
+    max-width:1200px;
+    margin:60px auto 0;
+}
+
+/* Why Card */
+.why-card{
+    background:#111a28;
+    padding:30px 25px;
+    border-radius:8px;
+    border:1px solid rgba(255,255,255,0.05);
+    transition:0.3s ease;
+}
+
+.why-card:hover{
+    transform:translateY(-6px);
+    border-color:rgba(95,168,255,0.4);
+}
+
+.why-card h3{
+    font-size:18px;
+    color:#ffffff;
+    margin-bottom:12px;
+}
+
+.why-card p{
+    font-size:14px;
+    color:#c0cad8;
+    line-height:1.6;
+}
+
+/* =====================================
+   RESPONSIVE IMPROVEMENTS
+===================================== */
+@media(max-width:768px){
+
+    section{
+        padding:70px 30px;
+    }
+
+    section h2{
+        font-size:28px;
+    }
+
+    .mission-section p{
+        font-size:16px;
+    }
+}
+
+/* =========================================
+   STRATEGIC ENGINEERING SECTION
+========================================= */
+
+.strategic-section{
+    background:#04080f;
+    padding:160px 0;
+    position:relative;
+    overflow:hidden;
+}
+
+.strategic-wrapper{
+    max-width:1100px;
+    margin:auto;
+    position:relative;
+    padding:0 40px;
+}
+
+/* Vertical Line */
+.strategic-line{
+    position:absolute;
+    left:50%;
+    top:0;
+    width:2px;
+    height:100%;
+    background:linear-gradient(
+        to bottom,
+        transparent,
+        rgba(95,168,255,0.6),
+        transparent
+    );
+    transform:translateX(-50%);
+}
+
+/* Strategic Items */
+.strategic-item{
+    width:45%;
+    margin-bottom:140px;
+    position:relative;
+}
+
+.strategic-item:nth-child(even){
+    margin-left:auto;
+}
+
+/* Number Tag */
+.tag{
+    font-size:14px;
+    letter-spacing:2px;
+    color:#5fa8ff;
+    display:block;
+    margin-bottom:15px;
+    font-weight:600;
+}
+
+/* Headings */
+.strategic-item h2{
+    font-size:34px;
+    color:#ffffff;
+    margin-bottom:18px;
+    line-height:1.3;
+}
+
+/* Paragraph */
+.strategic-item p{
+    font-size:17px;
+    line-height:1.8;
+    color:#b8c4d6;
+}
+
+/* =========================================
+   DROP ANIMATION
+========================================= */
+
+.drop{
+    opacity:0;
+    transform:translateY(-120px);
+}
+
+.drop.show{
+    animation:precisionDrop 1s cubic-bezier(.16,1,.3,1) forwards;
+}
+
+@keyframes precisionDrop{
+    0%{
+        opacity:0;
+        transform:translateY(-120px);
+    }
+    70%{
+        opacity:1;
+        transform:translateY(15px);
+    }
+    100%{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ===========================
+   SECTION BASE
+=========================== */
+
+.innovation-section {
+  position: relative;
+  height: 100vh;
+  background: radial-gradient(circle at center, #0b1118, #05080c 70%);
+  overflow: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* ===========================
+   EXPANDING BACKGROUND IMAGE
+=========================== */
+
+.feature-bg {
+  position: absolute;
+  inset: 0;
+  background: url("your-image.jpg") center/cover no-repeat;
+  opacity: 0;
+  filter: blur(10px);
+  transform: scale(1.15);
+  transition: all 0.8s ease;
+  z-index: 1;
+}
+
+/* Hover on center circle → expand background */
+.innovation-section:has(.core-hub:hover) .feature-bg {
+  opacity: 0.6;
+  filter: blur(0);
+  transform: scale(1);
+}
+
+
+/* ===========================
+   CENTER HUB CIRCLE
+=========================== */
+
+.core-hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 300px;
+  height: 300px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid rgba(0, 200, 255, 0.5);
+  box-shadow:
+    0 0 45px rgba(0,200,255,0.15),
+    inset 0 0 30px rgba(0,200,255,0.08);
+  z-index: 3;
+  cursor: pointer;
+}
+
+.core-hub img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(3px);
+  transition: all 0.7s ease;
+}
+
+.core-hub:hover img {
+  filter: blur(0);
+  transform: scale(1.15);
+}
+
+
+/* ===========================
+   FEATURE BOXES
+=========================== */
+
+.feature-box {
+  position: absolute;
+  width: 340px;
+  padding: 30px;
+  background: rgba(10, 18, 28, 0.78);
+  border: 1px solid rgba(0, 200, 255, 0.25);
+  border-radius: 20px;
+  backdrop-filter: blur(14px);
+  color: #e6f7ff;
+  z-index: 5;
+  transition: border 0.4s ease, transform 0.4s ease;
+}
+
+.feature-box:hover {
+  border: 1px solid #00c8ff;
+  transform: translateY(-6px);
+}
+
+.feature-box h3 {
+  margin-bottom: 12px;
+  color: #00c8ff;
+  font-size: 20px;
+}
+
+.feature-box p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #b7c6d6;
+}
+
+
+/* ===========================
+   FIXED POSITIONS
+=========================== */
+
+.box-tl {
+  top: 10%;
+  left: 8%;
+  border-radius: 20px 80px 20px 20px;
+}
+
+.box-tr {
+  top: 10%;
+  right: 8%;
+  border-radius: 80px 20px 20px 20px;
+}
+
+.box-bl {
+  bottom: 10%;
+  left: 8%;
+  border-radius: 20px 20px 80px 20px;
+}
+
+.box-br {
+  bottom: 10%;
+  right: 8%;
+  border-radius: 20px 20px 20px 80px;
+}
+
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media (max-width:1100px){
+
+  .feature-box{
+    width:260px;
+    padding:22px;
+  }
+
+  .core-hub{
+    width:240px;
+    height:240px;
+  }
+}
+
+@media (max-width:768px){
+
+  .innovation-section{
+    height:auto;
+    padding:80px 20px;
+  }
+
+  .core-hub{
+    position:relative;
+    transform:none;
+    margin:0 auto 40px;
+  }
+
+  .feature-box{
+    position:relative;
+    margin:20px auto;
+    left:auto;
+    right:auto;
+    top:auto;
+    bottom:auto;
+  }
+}
+
+/* ================= FOOTER ================= */
+/* ===============================
+   FOOTER BASE
+================================ */
+
+.site-footer{
+  background: var(--dark-bg);
+  color: var(--light-text);
+  padding-top:70px;
+  margin:0;
+  border-top:1px solid rgba(255,255,255,0.06);
+}
+
+/* ===============================
+   FOOTER GRID
+================================ */
+
+.footer-container{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:60px;
+  padding:0 40px 60px;
+}
+
+/* ===============================
+   BRAND AREA
+================================ */
+
+.footer-brand h3{
+  font-size:1.8rem;
+  color:var(--accent);
+  margin-bottom:16px;
+  letter-spacing:1px;
+}
+
+.footer-brand p{
+  font-size:0.95rem;
+  line-height:1.7;
+  opacity:.85;
+  max-width:420px;
+}
+
+.footer-contact{
+  margin-top:20px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  font-size:0.9rem;
+  opacity:.9;
+}
+
+/* ===============================
+   LINKS
+================================ */
+
+.footer-links h4{
+  font-size:1.2rem;
+  margin-bottom:18px;
+  color:#ffffff;
+  position:relative;
+}
+
+/* small accent underline */
+.footer-links h4::after{
+  content:"";
+  display:block;
+  width:35px;
+  height:2px;
+  margin-top:8px;
+  background:var(--accent);
+  opacity:.7;
+}
+
+.footer-links a{
+  display:block;
+  margin-bottom:12px;
+  color:var(--light-text);
+  opacity:.75;
+  text-decoration:none;
+  transition:all .3s ease;
+}
+
+.footer-links a:hover{
+  opacity:1;
+  color:var(--accent);
+  transform:translateX(4px);
+}
+
+/* ===============================
+   FOOTER MARQUEE (JET TRACK)
+================================ */
+
+.footer-marquee{
+  overflow:hidden;
+  background:rgba(255,255,255,0.04);
+  padding:14px 0;
+  border-top:1px solid rgba(255,255,255,0.05);
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.jet-track{
+  display:flex;
+  align-items:center;
+  white-space:nowrap;
+  gap:30px;
+
+  /* smoother infinite motion */
+  animation:jet-loop 18s linear infinite;
+}
+
+.jet{
+  color:var(--accent);
+  font-size:1.6rem;
+  transform:rotate(-5deg);
+}
+
+.trail{
+  color:var(--accent);
+  font-weight:bold;
+  opacity:.5;
+}
+
+/* smooth continuous animation */
+@keyframes jet-loop{
+  from{
+    transform:translateX(-100%);
+  }
+  to{
+    transform:translateX(100%);
+  }
+}
+
+/* ===============================
+   FOOTER BOTTOM BAR
+================================ */
+
+.footer-bottom{
+  text-align:center;
+  padding:20px 10px;
+  font-size:0.85rem;
+  background:rgba(0,0,0,0.45);
+  color:#a9b7c6;
+  border-top:1px solid rgba(255,255,255,0.05);
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+
+@media(max-width:900px){
+
+  .footer-container{
+    grid-template-columns:1fr;
+    text-align:center;
+    gap:40px;
+  }
+
+  .footer-brand p{
+    margin:auto;
+  }
+
+  .footer-contact{
+    align-items:center;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+
+    <!-- LEFT LOGO -->
+    <div class="logo">
+        <span class="logo-icon">🛰️</span>
+        <span>VAYUVYA DEFENCE</span>
+    </div>
+
+    <!-- RIGHT MENU -->
+    <ul class="nav-links">
+
+        <li><a href="index.html">Home</a></li>
+
+        <li>
+            <a href="about.html">About Us ▾</a>
+            <div class="dropdown">
+                <a href="about.html">Company Overview</a>
+                <a href="team.html">Team</a>
+            </div>
+        </li>
+
+        <li>
+            <a href="jet.html">Products ▾</a>
+            <div class="dropdown">
+                <a href="jet.html">Jet Engines</a>
+            </div>
+        </li>
+
+        <li><a href="news.html">News & Events</a></li>
+        <li><a href="career.html">Careers</a></li>
+        <li><a href="contact.html">Contact</a></li>
+
+    </ul>
+
+</nav>
+
+
+<!-- HERO -->
+<section id="hero">
+
+  <!-- Slides -->
+  <div class="hero-slide active" style="background-image:url('jet-engine-technology-innovation-aerospace-engineering-free-photo.webp')"></div>
+  <div class="hero-slide" style="background-image:url('360_F_1566058007_sLt3kItJMYNDYkrPQOpEHIeaUtTfGXNT.webp')"></div>
+
+  <!-- Overlay -->
+  <div class="hero-overlay">
+    <div class="hero-text">
+
+      <h1 class="reveal delay-1">Empowering India's Defence with</h1>
+
+      <h2 class="reveal delay-2">Advanced Technology Solutions</h2>
+
+      <p class="reveal delay-3">Made in India, Built for the Future</p>
+
+      <div class="hero-buttons reveal delay-4">
+        <a href="#products" class="btn btn-primary">Explore Our Products</a>
+        <a href="#about" class="btn btn-secondary">Learn More About Us</a>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<!-- ===== MARQUEE GRID SECTION ===== -->
+<section class="marquee-section">
+
+  <!-- Section Heading -->
+  <div class="marquee-header">
+    <h2>Milestones & Achievements</h2>
+    <p class="marquee-subtitle">
+      A snapshot of our progress — certified recognitions, flagship product launches,
+      and engineering milestones that drive India’s defence innovation forward.
+    </p>
+  </div>
+
+  <!-- Highlight Achievement -->
+  <div class="achievement-highlight">
+    <h3>DPIIT Recognised Defence Startup</h3>
+    <p>
+      Recognised by the Department for Promotion of Industry and Internal Trade (DPIIT)
+      as an authorised defence startup, validating our innovation, credibility,
+      and contribution to India’s strategic technology ecosystem.
+    </p>
+  </div>
+
+  <!-- MARQUEE -->
+  <div class="marquee">
+    
+    <!-- GROUP 1 -->
+    <div class="marquee-group">
+
+      <div class="grid-card">
+        <img src="img/milestont marquee/1.png" alt="">
+        <div>
+          <h3>South Park Commons Demo Night Finalists 2025</h3>
+          <p>Selected as finalists at the South Park Commons Demo Night 2025 for breakthrough technology demonstration.</p>
+        </div>
+      </div>
+
+      <div class="grid-card">
+        <img src="img/milestont marquee/2.png" alt="">
+        <div>
+          <h3>2400°C temperature on aluminium — world record</h3>
+          <p>Achieved 2400°C endurance using standard aluminium through proprietary thermal engineering.</p>
+        </div>
+      </div>
+
+      <div class="grid-card">
+        <img src="img/milestont marquee/3.png" alt="">
+        <div>
+          <h3>Indigenous Jet Engine Debut</h3>
+          <p>Unveiled our homegrown jet engine at Bengaluru’s South Park Commons.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- GROUP 2 (duplicate for infinite scroll) -->
+    <div class="marquee-group">
+
+      <div class="grid-card">
+        <img src="img/milestont marquee/7.png" alt="">
+        <div>
+          <h3>Completed Indigenous Jet Engine Assembly</h3>
+          <p>Major milestone toward validation of India’s next-generation propulsion technology.</p>
+        </div>
+      </div>
+
+      <div class="grid-card">
+        <img src="img/milestont marquee/8.png" alt="">
+        <div>
+          <h3>DRDO Collaboration (M.A.L.E UAV)</h3>
+          <p>Collaboration for next-generation Medium Altitude Long Endurance UAV systems.</p>
+        </div>
+      </div>
+
+      <div class="grid-card">
+        <img src="img/milestont marquee/9.png" alt="">
+        <div>
+          <h3>GTRE Technical Collaboration</h3>
+          <p>Working closely with GTRE on propulsion systems for defence applications.</p>
+        </div>
+        
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- MISSION STATEMENT -->
+<section class="mission-section">
+  <h2>Advancing India's Technology Future</h2>
+  <p>
+    <strong>Vayuvya Defence</strong> designs and manufactures cutting-edge aerospace,
+    software, and AI solutions. Our mission is to power India's future with reliable,
+    innovative, and efficient systems.
+  </p>
+</section>
+
+<!-- CAPABILITIES SECTION -->
+<!-- OUR CAPABILITIES -->
+<section class="capabilities-section">
+  <div class="capabilities-header">
+    <h2>Our Capabilities</h2>
+  </div>
+
+  <div class="capabilities-grid">
+    <div class="capability-card">
+      <h3>Indigenous Engine Design</h3>
+      <p>
+        Fully conceptualized and engineered in India to meet global defence standards.
+      </p>
+    </div>
+
+    <div class="capability-card">
+      <h3>High-Performance Micro Engines</h3>
+      <p>
+        Specialized in small turbine engines with high thrust-to-weight ratios.
+      </p>
+    </div>
+
+    <div class="capability-card">
+      <h3>Cutting-Edge R&amp;D</h3>
+      <p>
+        In-house research labs with simulation, testing, and rapid prototyping facilities.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- WHY CHOOSE -->
+<section id="why">
+  <h2>Why Choose Vayuvya Defence?</h2>
+  <div class="why-grid">
+    <div class="why-card">
+      <h3>100% Indigenous Technology</h3>
+      <p>Fully developed in India with no foreign dependencies</p>
+    </div>
+    <div class="why-card">
+      <h3>Scalable Multi-Domain Solutions</h3>
+      <p>Aerospace, software, and AI technologies</p>
+    </div>
+    <div class="why-card">
+      <h3>Designed for Strategic Platforms</h3>
+      <p>Optimized for UAVs, satellites, defence systems</p>
+    </div>
+    <div class="why-card">
+      <h3>Lightweight & Efficient</h3>
+      <p>Maximum performance with minimal resource footprint</p>
+    </div>
+    <div class="why-card">
+      <h3>Versatile Compatibility</h3>
+      <p>Works with standard systems and formats</p>
+    </div>
+    <div class="why-card">
+      <h3>Reliable in Critical Conditions</h3>
+      <p>Built to withstand extreme environments</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ====================================== -->
+<!-- STRATEGIC ENGINEERING SECTION -->
+<!-- ====================================== -->
+<section class="strategic-section">
+
+  <div class="strategic-wrapper">
+
+    <div class="strategic-line"></div>
+
+    <div class="strategic-item drop">
+      <span class="tag">01</span>
+      <h2>Redefining Indigenous Propulsion</h2>
+      <p>
+        Vayuvya Defence is engineering high-efficiency micro turbine
+        engines entirely within India — eliminating dependency while
+        achieving global performance benchmarks.
+      </p>
+    </div>
+
+    <div class="strategic-item drop">
+      <span class="tag">02</span>
+      <h2>Precision Thermal Innovation</h2>
+      <p>
+        Through advanced materials research and proprietary cooling
+        architectures, we are pushing temperature tolerances beyond
+        conventional aerospace limits.
+      </p>
+    </div>
+
+    <div class="strategic-item drop">
+      <span class="tag">03</span>
+      <h2>Integrated AI-Driven Defence Systems</h2>
+      <p>
+        From autonomous UAV propulsion control to predictive performance
+        analytics, our software and AI systems operate at mission-critical reliability.
+      </p>
+    </div>
+
+    <div class="strategic-item drop">
+      <span class="tag">04</span>
+      <h2>Built for Strategic Autonomy</h2>
+      <p>
+        Our long-term objective is clear: empower India's defence ecosystem
+        with sovereign, scalable and future-ready propulsion technology.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+<!-- ====================================== -->
+
+
+<section class="innovation-section">
+
+  <!-- EXPANDING IMAGE LAYER -->
+  <div class="feature-bg"></div>
+
+  <!-- CENTER CIRCLE -->
+  <div class="core-hub">
+    <img src="360_F_1566058007_sLt3kItJMYNDYkrPQOpEHIeaUtTfGXNT.webp" alt="Vayuvya Defence">
+  </div>
+
+  <!-- FEATURE PANELS -->
+  <div class="feature-box box-tl">
+    <h3>Advanced Aerospace Systems</h3>
+    <p>Next-generation propulsion and aviation defence innovation engineered for future warfare.</p>
+  </div>
+
+  <div class="feature-box box-tr">
+    <h3>AI Defence Intelligence</h3>
+    <p>Real-time battlefield analytics powered by secure artificial intelligence frameworks.</p>
+  </div>
+
+  <div class="feature-box box-bl">
+    <h3>Secure Communication</h3>
+    <p>Encrypted military-grade communication ensuring reliability in critical missions.</p>
+  </div>
+
+  <div class="feature-box box-br">
+    <h3>Autonomous Defence Tech</h3>
+    <p>Unmanned systems and adaptive robotics built for precision operations.</p>
+  </div>
+
+</section>
+<!-- ================= FOOTER ================= -->
+<!-- FOOTER -->
+<!-- FOOTER -->
+<footer class="site-footer">
+
+  <!-- TOP FOOTER -->
+  <div class="footer-container">
+
+    <!-- LEFT -->
+    <div class="footer-brand">
+      <h3>VAYUVYA DEFENCE</h3>
+      <p>
+        Advancing aerospace, software, and AI technologies for India's defence ecosystem.
+        Empowering the future of tactical aerospace platforms.
+      </p>
+
+      <div class="footer-contact">
+        <span>📍 Bangalore, India</span>
+        <span>📞 +91-7019561885</span>
+        <span>✉️ info@vayuvya.com</span>
+      </div>
+    </div>
+
+    <!-- CENTER -->
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <a href="about.html">About Us</a>
+      <a href="team.html">Team</a>
+      <a href="jet.html">Products</a>
+      <a href="career.html">Careers</a>
+      <a href="contact.html">Contact Us</a>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="footer-links">
+      <h4>Technology</h4>
+      <a href="jet.html">Micro Jet Engines</a>
+      <a href="jet.html">UAV Systems</a>
+    </div>
+
+  </div>
+
+ 
+
+  <!-- BOTTOM BAR -->
+  <div class="footer-bottom">
+    © 2024 Vayuvya Raksha Systems Pvt. Ltd. All rights reserved. |
+    Supporting <strong>Atmanirbhar Bharat</strong>
+  </div>
+
+</footer>
+
+</body>
+<script>
+window.addEventListener("load", () => {
+    document.body.classList.add("loaded");
+});
+</script>
+<script>
+const drops = document.querySelectorAll(".drop");
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+    }
+  });
+}, { threshold:0.2 });
+
+drops.forEach(item => observer.observe(item));
+</script>
+</html>
